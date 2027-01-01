@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关丹合心同善社区关怀 · 理事投票 2025–2027</title>
+<meta name="description" content="请为每个职位选出您支持的候选人。">
+<meta property="og:title" content="关丹合心同善社区关怀 · 理事投票 2025–2027">
+<meta property="og:description" content="请为每个职位选出您支持的候选人。每人只限投票一次。">
+<style>
+  :root {
+    --bg: #f3f6f4; --card: #fff; --ink: #17251f; --soft: #52635b; --line: #cfdad4;
+    --main: #0b6148; --tint: #e2f1ea; --warn: #9a3412; --warn-bg: #fff1e6;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 18px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  header { background: var(--main); color: #fff; padding: 36px 20px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: clamp(26px, 6vw, 38px); line-height: 1.3; margin: 0; text-wrap: balance; }
+  header p { margin: 10px 0 0; }
+  main { padding: 20px 16px 130px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+  h2 { font-size: 24px; line-height: 1.35; margin: 0; }
+  .intro ul { margin: 8px 0 0; padding-left: 24px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; width: 100%; }
+  section.office { scroll-margin-top: 12px; }
+  section.missing { border-color: var(--warn); box-shadow: 0 0 0 1px var(--warn); }
+  .rule { color: var(--soft); margin: 4px 0 14px; }
+  .missing .rule { color: var(--warn); font-weight: 600; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .option {
+    display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px;
+    border: 2px solid var(--line); border-radius: 10px; cursor: pointer;
+  }
+  .option input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--main); }
+  .option:has(input:checked) { border-color: var(--main); background: var(--tint); }
+  .option:has(input:focus-visible) { outline: 3px solid #e0a100; outline-offset: 2px; }
+  .option:has(input:disabled) { color: #6b7872; background: #f5f6f5; cursor: not-allowed; }
+  .option b, .option small { display: block; line-height: 1.35; }
+  .option small { font-size: 15px; color: var(--soft); }
+  .bar { position: fixed; inset: auto 0 0; background: var(--card); border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  button { font: inherit; font-weight: 600; min-height: 50px; padding: 8px 24px; border-radius: 10px; border: 2px solid var(--main); background: var(--main); color: #fff; cursor: pointer; }
+  button.plain { background: transparent; color: var(--main); }
+  button:disabled { opacity: .6; cursor: wait; }
+  button:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+  dialog { width: min(600px, calc(100vw - 24px)); max-height: 90dvh; overflow: auto; border: 0; border-radius: 14px; padding: 22px; color: inherit; }
+  dialog::backdrop { background: rgb(10 30 22 / .6); }
+  dl { margin: 14px 0; }
+  dl div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--soft); } dd { margin: 0; font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+  .error { background: var(--warn-bg); color: var(--warn); padding: 10px 14px; border-radius: 8px; }
+  iframe { width: 100%; height: 360px; border: 1px solid var(--line); border-radius: 10px; margin: 14px 0; background: #fff; }
+  @media (max-width: 560px) { .options { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>关丹合心同善社区关怀<br>2025–2027 年度理事投票</h1>
+    <p>请为每个职位选出您支持的候选人。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p class="error">请开启浏览器的 JavaScript 才能投票。</p></noscript>
+
+  <div id="ballot">
+    <section class="intro">
+      <h2>投票须知</h2>
+      <ul>
+        <li>每人只限投票一次，提交后不能更改。</li>
+        <li>总共选出 11 位：主席、副主席、秘书、副秘书、财政各 1 位，理事 4 位，查账 2 位。</li>
+        <li>请按照每个职位的人数选满，才能提交。</li>
+      </ul>
+    </section>
+    <form id="voteForm" novalidate></form>
+  </div>
+
+  <section id="done" hidden>
+    <h2 id="doneTitle" tabindex="-1"></h2>
+    <p id="doneText"></p>
+    <div id="receipt"></div>
+    <button type="button" class="plain" id="retry" hidden>下方显示错误，返回重试</button>
+  </section>
+</main>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <span id="progress" aria-live="polite"></span>
+    <button type="submit" form="voteForm">检查选票</button>
+  </div>
+</div>
+
+<dialog id="review" aria-labelledby="reviewTitle">
+  <h2 id="reviewTitle">请确认您的选票</h2>
+  <dl id="summary"></dl>
+  <p class="error" id="sendError" role="alert" hidden></p>
+  <div class="actions">
+    <button type="button" class="plain" id="back">返回修改</button>
+    <button type="button" id="send">确认投票</button>
+  </div>
+</dialog>
+
+<script>
+// 选票会送到这个 Google 表单。表单里的题目或选项（Option 1…14）若有更改，这里也要一起改。
+const FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSdlqzrwAAjW5cyffZmA3JJLyvlaupLxAfB9735SpP8Bvt9viQ/formResponse?embedded=true';
+const VOTED_KEY = 'pkms-vote-2025-2027';
+
+// 顺序就是候选人号码，必须和 Google 表单一致。
+const CANDIDATES = [
+  ['陈玉娟', 'Tan Yoke Kin'], ['吴开兴', 'James Ngoh KH'], ['徐雪琴', 'Eva Choy SK'],
+  ['徐雪芬', 'Fanny Choy SF'], ['林美来', 'Amy Lam ML'], ['欧阳伟杰', 'Au Yon WK'],
+  ['杨绪明', 'Yeo SB'], ['梁建成', 'Janssen New KS'], ['阿斯里', 'Mohd Asri'],
+  ['小燕（饶宝珠）', 'Yew BC'], ['李志强', 'Lee CK'], ['李淑芬', 'Lee SF'],
+  ['陈欣容', 'Jojo Tang SY'], ['陈慧芸', 'Stephenie Tan HY']
+];
+
+// prefix：副主席一题在表单里的选项是 "1"，其他题是 "Option 1"。
+const OFFICES = [
+  { entry: 1440747506, zh: '主席', ms: 'Pengurusi', seats: 1, prefix: 'Option ' },
+  { entry: 1844802965, zh: '副主席', ms: 'Naib Pengurusi', seats: 1, prefix: '' },
+  { entry: 1681670056, zh: '秘书', ms: 'Setiausaha', seats: 1, prefix: 'Option ' },
+  { entry: 420456562, zh: '副秘书', ms: 'Penolong Setiausaha', seats: 1, prefix: 'Option ' },
+  { entry: 1306648652, zh: '财政', ms: 'Bendahari', seats: 1, prefix: 'Option ' },
+  { entry: 848122816, zh: '理事', ms: 'AJK', seats: 4, prefix: 'Option ' },
+  { entry: 176468995, zh: '查账', ms: 'Juruaudit', seats: 2, prefix: 'Option ' }
+];
+const TOTAL = OFFICES.reduce((sum, o) => sum + o.seats, 0);
+
+const $ = id => document.getElementById(id);
+const form = $('voteForm');
+
+form.innerHTML = OFFICES.map(o => `
+  <section class="office" id="office-${o.entry}">
+    <fieldset>
+      <legend><h2>${o.zh} ${o.ms}</h2></legend>
+      <p class="rule"></p>
+      <div class="options">${CANDIDATES.map(([zh, en], i) => `
+        <label class="option">
+          <input type="${o.seats === 1 ? 'radio' : 'checkbox'}" name="${o.entry}" value="${i + 1}">
+          <span><b>${i + 1}. ${zh}</b><small>${en}</small></span>
+        </label>`).join('')}
+      </div>
+    </fieldset>
+  </section>`).join('');
+
+const picks = o => [...form.querySelectorAll(`input[name="${o.entry}"]:checked`)].map(i => Number(i.value));
+
+function refresh() {
+  let count = 0;
+  for (const o of OFFICES) {
+    const n = picks(o).length;
+    const section = $('office-' + o.entry);
+    count += n;
+    section.querySelector('.rule').textContent = o.seats === 1
+      ? '只选 1 位'
+      : `请选 ${o.seats} 位，已选 ${n} 位` + (n === o.seats ? '。要更换，请先取消一位' : '');
+    if (n === o.seats) section.classList.remove('missing');
+    if (o.seats > 1) {
+      section.querySelectorAll('input').forEach(i => { i.disabled = n >= o.seats && !i.checked; });
+    }
+  }
+  $('progress').textContent = `已选 ${count} / ${TOTAL} 位`;
+}
+
+form.addEventListener('change', refresh);
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const missing = OFFICES.filter(o => picks(o).length !== o.seats);
+  if (missing.length) {
+    missing.forEach(o => $('office-' + o.entry).classList.add('missing'));
+    const first = $('office-' + missing[0].entry);
+    first.scrollIntoView();
+    first.querySelector('input:not(:disabled)').focus({ preventScroll: true });
+    $('progress').textContent = '还没选满：' + missing.map(o => o.zh).join('、');
+    return;
+  }
+  $('summary').innerHTML = OFFICES.map(o =>
+    `<div><dt>${o.zh}</dt><dd>${picks(o).map(n => `${n}. ${CANDIDATES[n - 1][0]}`).join('<br>')}</dd></div>`).join('');
+  $('sendError').hidden = true;
+  $('review').showModal();
+});
+
+$('back').onclick = () => $('review').close();
+
+function hasVoted() { try { return localStorage.getItem(VOTED_KEY) === '1'; } catch { return false; } }
+function setVoted(v) { try { v ? localStorage.setItem(VOTED_KEY, '1') : localStorage.removeItem(VOTED_KEY); } catch {} }
+
+function showDone(title, text, withReceipt) {
+  $('ballot').hidden = $('bar').hidden = true;
+  $('done').hidden = false;
+  $('doneTitle').textContent = title;
+  $('doneText').textContent = text;
+  $('retry').hidden = !withReceipt;
+  scrollTo(0, 0);
+  $('doneTitle').focus();
+}
+
+let sending = false;
+$('review').addEventListener('cancel', e => { if (sending) e.preventDefault(); });
+
+$('send').onclick = () => {
+  if (sending) return;
+  $('sendError').hidden = true;
+  if (!navigator.onLine) {
+    $('sendError').textContent = '您现在没有网络。请连接网络后再按「确认投票」。';
+    $('sendError').hidden = false;
+    return;
+  }
+  sending = true;
+  $('send').disabled = $('back').disabled = true;
+  $('send').textContent = '提交中…';
+
+  // 提交到页面内的框架，让投票者直接看到 Google 的真实回复。
+  const frame = document.createElement('iframe');
+  frame.name = 'receipt-' + Date.now();
+  frame.title = 'Google 表单的提交结果';
+  $('receipt').replaceChildren(frame);
+
+  const post = document.createElement('form');
+  post.method = 'POST';
+  post.action = FORM_ACTION;
+  post.target = frame.name;
+  post.hidden = true;
+  for (const o of OFFICES) {
+    for (const n of picks(o)) {
+      const input = document.createElement('input');
+      input.name = 'entry.' + o.entry;
+      input.value = o.prefix + n;
+      post.append(input);
+    }
+  }
+  document.body.append(post);
+
+  const finish = (title, text) => {
+    clearTimeout(timer);
+    frame.onload = null;
+    post.remove();
+    sending = false;
+    $('send').disabled = $('back').disabled = false;
+    $('send').textContent = '确认投票';
+    setVoted(true);
+    $('review').close();
+    showDone(title, text, true);
+  };
+  frame.onload = () => {
+    try { if (frame.contentWindow.location.href === 'about:blank') return; } catch {} // 跨网域 = Google 已回复
+    finish('选票已送出', '请看下方 Google 的回复。显示「已记录」（Your response has been recorded）就表示投票成功，可以关闭此页。');
+  };
+  const timer = setTimeout(() => finish('还没收到 Google 的回复',
+    '网络可能较慢，请稍等并查看下方。显示「已记录」（Your response has been recorded）就表示投票成功，请不要重复提交。'), 20000);
+  post.submit();
+};
+
+$('retry').onclick = () => {
+  setVoted(false);
+  $('receipt').replaceChildren();
+  $('done').hidden = true;
+  $('ballot').hidden = $('bar').hidden = false;
+};
+
+refresh();
+if (hasVoted()) showDone('您已经投过票了', '这个设备已经提交过选票，每人只限投票一次。谢谢您宝贵的一票！', false);
+</script>
+</body>
+</html>
